@@ -750,20 +750,15 @@ export function CertificateCanvas({
         )
       })}
 
-      {/* Large uncroppable diagonal SAMPLE watermark when in specimen mode */}
+      {/* Large diagonal SAMPLE watermark when in specimen mode */}
       {specimen && (
         <div
           aria-label="Sample watermark"
           className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center overflow-hidden"
         >
-          <div className="flex -rotate-[22deg] flex-col items-center justify-center gap-[0.6cqi] opacity-25">
-            <span className="font-heading text-[16cqi] font-bold tracking-[0.26em] text-[#7136d0] uppercase leading-none">
-              SAMPLE
-            </span>
-            <span className="font-mono text-[1.8cqi] font-bold tracking-[0.28em] text-[#211433] uppercase">
-              NOT A VALID CERTIFICATE
-            </span>
-          </div>
+          <span className="-rotate-[22deg] font-heading text-[16cqi] font-bold tracking-[0.26em] text-[#7136d0] uppercase leading-none opacity-[0.17]">
+            SAMPLE
+          </span>
         </div>
       )}
 

@@ -11,6 +11,7 @@ const poppins = Poppins({
 
 const playfair = Playfair_Display({
   weight: ['600', '700'],
+  style: ['normal', 'italic'],
   variable: '--font-playfair',
   subsets: ['latin'],
 })
