@@ -1,0 +1,388 @@
+/* Bespoke FSudoInstitute Archival Verification Desk — FSudoLab Lavender & Royal Violet palette */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: 100svh;
+  background: linear-gradient(180deg, #eae0fa 0%, #f1eafc 55%, #f6f2fc 100%);
+  color: #0b0912;
+}
+
+/* Signature FSudoLab violet & lilac ambient light behind the floating certificate sheet */
+.heroAtmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      46rem 34rem at 76% 48%,
+      rgba(113, 54, 208, 0.24),
+      transparent 70%
+    ),
+    radial-gradient(
+      36rem 28rem at 82% 76%,
+      rgba(199, 179, 250, 0.42),
+      transparent 68%
+    ),
+    radial-gradient(
+      38rem 26rem at 14% 24%,
+      rgba(232, 188, 124, 0.14),
+      transparent 72%
+    );
+}
+
+/* Architectural hairline frame with corner registration crosshairs (echoing the certificate) */
+.draftingFrame {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 7.25rem;
+  padding-bottom: 2.25rem;
+}
+
+@media (width >= 64rem) {
+  .draftingFrame {
+    padding-top: 8rem;
+    padding-bottom: 2.5rem;
+  }
+}
+
+/* Oversized editorial search surface */
+.searchBar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(11, 9, 18, 0.14);
+  background: #ffffff;
+  box-shadow:
+    0 22px 48px -26px rgba(11, 9, 18, 0.24),
+    0 2px 6px rgba(11, 9, 18, 0.04);
+  transition:
+    border-color 220ms ease,
+    box-shadow 260ms var(--ease-careers);
+}
+
+.searchBar:focus-within {
+  border-color: #7136d0;
+  box-shadow:
+    0 0 0 4px rgba(113, 54, 208, 0.12),
+    0 24px 52px -24px rgba(113, 54, 208, 0.28);
+}
+
+@media (width >= 40rem) {
+  .searchBar {
+    flex-direction: row;
+    align-items: center;
+    padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+  }
+}
+
+.searchInput {
+  width: 100%;
+  min-height: 3rem;
+  border: 0;
+  background: transparent;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #0b0912;
+  outline: none;
+}
+
+.searchInput::placeholder {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  color: #5a526d;
+}
+
+.searchBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 3.125rem;
+  padding: 0 1.75rem;
+  border-radius: 0.7rem;
+  background: #7136d0;
+  color: #ffffff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 12px 26px -10px rgba(113, 54, 208, 0.65);
+  transition:
+    transform 280ms var(--ease-careers),
+    background-color 240ms ease,
+    box-shadow 280ms ease;
+}
+
+.searchBtn:hover,
+.searchBtn:focus-visible {
+  background: #5e27b8;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 16px 32px -10px rgba(113, 54, 208, 0.75);
+}
+
+.searchBtn:active {
+  transform: scale(0.98);
+}
+
+.searchBtn svg {
+  transition: transform 280ms var(--ease-careers);
+}
+
+.searchBtn:hover svg,
+.searchBtn:focus-visible svg {
+  transform: translateX(3px);
+}
+
+/* Physical floating certificate sheet with subtle 3D tilt + specular paper sheen */
+.sheetStage {
+  position: relative;
+  perspective: 1400px;
+}
+
+.sheetPlate {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 360ms var(--ease-careers);
+}
+
+.sheetShadow {
+  position: absolute;
+  inset: 1.25rem 1.25rem -1rem 1.25rem;
+  border-radius: 0.85rem;
+  background: rgba(11, 9, 18, 0.16);
+  filter: blur(26px);
+  transform: translateZ(-40px);
+  pointer-events: none;
+}
+
+.sheetBacking {
+  position: absolute;
+  inset: 0.65rem -0.65rem -0.65rem 0.65rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(11, 9, 18, 0.1);
+  background: rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+}
+
+.sheetSheen {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  border-radius: 0.65rem;
+  pointer-events: none;
+  opacity: var(--sheen-o, 0);
+  background: radial-gradient(
+    26rem 18rem at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.36),
+    rgba(232, 188, 124, 0.1) 38%,
+    transparent 70%
+  );
+  transition: opacity 280ms ease;
+}
+
+/* Registration crosshair ornament */
+.crosshair {
+  position: relative;
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  color: rgba(113, 54, 208, 0.45);
+}
+
+.crosshair::before,
+.crosshair::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+
+.crosshair::before {
+  inset: 5px 0 auto;
+  height: 1px;
+}
+
+.crosshair::after {
+  inset: 0 auto 0 5px;
+  width: 1px;
+}
+
+/* Dark violet-to-graphite interactive editorial ledger */
+.obsidianLedger {
+  position: relative;
+  background: var(--bg-dark-gradient);
+  color: #f4effa;
+}
+
+.obsidianLedger::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(199, 179, 250, 0.35) 25%,
+    rgba(232, 188, 124, 0.45) 50%,
+    rgba(199, 179, 250, 0.35) 75%,
+    transparent
+  );
+}
+
+/* Scrollytelling right-hand continuously crossfading stage */
+.scrollyStage {
+  position: relative;
+  min-height: 20rem;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(244, 239, 250, 0.14);
+  background: rgba(11, 9, 18, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 24px 54px -26px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.scrollySlide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.75rem;
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(0.985);
+  filter: blur(4px);
+  pointer-events: none;
+  transition:
+    opacity 460ms var(--ease-careers),
+    transform 520ms var(--ease-careers),
+    filter 420ms ease;
+}
+
+.scrollySlideActive {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+  pointer-events: auto;
+}
+
+.fsMarker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #e8bc7c;
+}
+
+.fsMarker::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.65;
+}
+
+.ledgerRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-block: 2rem;
+  border-top: 1px solid rgba(244, 239, 250, 0.12);
+  transition:
+    background-color 260ms var(--ease-careers),
+    border-color 260ms ease;
+}
+
+.ledgerRow:last-child {
+  border-bottom: 1px solid rgba(244, 239, 250, 0.12);
+}
+
+@media (width >= 48rem) {
+  .ledgerRow {
+    grid-template-columns: 5.5rem minmax(0, 0.9fr) minmax(0, 1.35fr);
+    align-items: baseline;
+    gap: 2rem;
+    padding-block: 2.25rem;
+  }
+}
+
+.ledgerTitle {
+  transition:
+    transform 320ms var(--ease-careers),
+    color 240ms ease;
+}
+
+.ledgerRow:hover {
+  border-top-color: rgba(232, 188, 124, 0.45);
+}
+
+.ledgerRow:hover .ledgerTitle {
+  color: #c7b3fa;
+  transform: translateX(6px);
+}
+
+/* Vertical animated scroll cue */
+.scrollCueLine {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 28px;
+  overflow: hidden;
+  background: rgba(11, 9, 18, 0.2);
+}
+
+.scrollCueLine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #7136d0;
+  transform: translateY(-100%);
+  animation: cue-drip 1.8s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+
+@keyframes cue-drip {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheetPlate {
+    transform: none !important;
+    transition: none;
+  }
+  .sheetSheen,
+  .scrollCueLine::after {
+    animation: none;
+    opacity: 0;
+  }
+  .searchBtn,
+  .searchBtn svg,
+  .ledgerRow,
+  .ledgerTitle {
+    transition: none;
+  }
+  .ledgerRow:hover .ledgerTitle {
+    transform: none;
+  }
+}

@@ -1,0 +1,258 @@
+.shell {
+  min-height: 100dvh;
+  background: var(--color-canvas);
+}
+
+.railHost {
+  display: none;
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  height: 100%;
+  padding: 1rem 0.875rem;
+  overflow: hidden;
+  background: var(--bg-dark-gradient);
+  color: white;
+}
+
+.railLabel {
+  white-space: nowrap;
+}
+
+.railLinks {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.railLinks::before,
+.mobileNav::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: 0.75rem;
+  background: var(--color-brand);
+}
+
+.railLinks::before {
+  inset: 0 0 auto;
+  height: 2.75rem;
+  translate: 0 calc(var(--active-index) * 3.25rem);
+}
+
+.navLink {
+  position: relative;
+  z-index: 1;
+}
+
+.navLink:not([aria-current="page"]):is(:hover, :focus-visible) {
+  background: rgb(255 255 255 / 8%);
+  color: white;
+}
+
+.navChevron {
+  visibility: hidden;
+}
+.navLink[aria-current="page"] .navChevron {
+  visibility: visible;
+}
+
+.stage {
+  min-width: 0;
+  background: radial-gradient(
+    50rem 28rem at 100% 0%,
+    rgb(113 54 208 / 6%),
+    transparent 70%
+  );
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  min-height: 4rem;
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+  border-bottom: 1px solid rgba(11, 9, 18, 0.1);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+}
+
+.main {
+  width: 100%;
+  max-width: 86rem;
+  min-width: 0;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2.5rem)
+    calc(6rem + env(safe-area-inset-bottom, 0px));
+  container: admin-content / inline-size;
+}
+
+.mobileNav {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.25rem;
+  padding: 0.5rem 0.5rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  background: var(--bg-dark-gradient);
+  color: var(--color-lavender);
+}
+
+.mobileNav::before {
+  top: 0.5rem;
+  bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  left: 0.5rem;
+  width: calc((100% - 2rem) / 5);
+  translate: calc(var(--active-index) * (100% + 0.25rem)) 0;
+}
+
+@media (width >= 48rem) {
+  .shell {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+  }
+
+  .railHost {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: 100dvh;
+  }
+
+  .rail {
+    width: 4.5rem;
+  }
+
+  .rail:is(:hover, :has(:focus-visible)) {
+    width: 15.5rem;
+    box-shadow: 14px 0 32px rgb(11 9 18 / 18%);
+  }
+
+  .railLabel {
+    opacity: 0;
+    translate: -5px 0;
+  }
+
+  .rail:is(:hover, :has(:focus-visible)) .railLabel {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .main {
+    padding-bottom: 3rem;
+  }
+
+  .mobileNav {
+    display: none;
+  }
+}
+
+@media (width >= 90rem) {
+  .shell {
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+  }
+  .rail {
+    width: 15.5rem;
+    padding: 1.5rem 1.25rem;
+  }
+  .rail:is(:hover, :has(:focus-visible)) {
+    box-shadow: none;
+  }
+  .railLabel {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rail {
+    transition:
+      width 320ms var(--ease-careers),
+      box-shadow 260ms var(--ease-careers);
+  }
+  .railLabel {
+    transition:
+      opacity 180ms var(--ease-careers),
+      translate 280ms var(--ease-careers);
+  }
+  .rail:is(:hover, :has(:focus-visible)) .railLabel {
+    transition-delay: 55ms;
+  }
+  .railLinks::before,
+  .mobileNav::before {
+    transition: translate 320ms var(--ease-careers);
+  }
+  .navLink {
+    transition:
+      color 180ms ease,
+      background-color 180ms ease,
+      scale 180ms var(--ease-careers);
+  }
+  .navLink:active {
+    scale: 0.97;
+  }
+  .sectionLabel {
+    animation: label-in 220ms var(--ease-careers) backwards;
+  }
+}
+
+@keyframes label-in {
+  from {
+    opacity: 0.5;
+    translate: 0 3px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.countBadge,
+.mobileCount {
+  display: grid;
+  min-width: 1.125rem;
+  min-height: 1.125rem;
+  place-items: center;
+  padding: 0 0.25rem;
+  border-radius: 999px;
+  background: var(--color-lavender);
+  color: var(--color-ink);
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.countBadge {
+  position: absolute;
+  top: 0.125rem;
+  left: 1.5rem;
+}
+
+.mobileCount {
+  position: absolute;
+  top: -0.375rem;
+  left: 0.875rem;
+}
+
+@media (width >= 48rem) {
+  .rail:is(:hover, :has(:focus-visible)) .countBadge {
+    position: static;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+}
+
+@media (width >= 90rem) {
+  .countBadge {
+    position: static;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+}
